@@ -1,0 +1,100 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>dev.aspirezero</groupId>
+	<artifactId>eclipse-resource-redirector</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Eclipse Resource Redirector</name>
+	<description>
+		A Java instrumentation agent that redirects Eclipse OSGi bundle resource
+		lookups to replacement files on disk.
+	</description>
+	<url>https://github.com/Aspire0/eclipse-resource-redirector</url>
+
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+
+	<properties>
+		<java.version>21</java.version>
+		<maven.compiler.release>${java.version}</maven.compiler.release>
+		<bytebuddy.version>1.18.17</bytebuddy.version>
+		<gson.version>2.15.0</gson.version>
+		<junit.version>5.12.2</junit.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>net.bytebuddy</groupId>
+			<artifactId>byte-buddy</artifactId>
+			<version>${bytebuddy.version}</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>${gson.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.6.2</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+						<configuration>
+							<createDependencyReducedPom>false</createDependencyReducedPom>
+							<relocations>
+								<relocation>
+									<pattern>net.bytebuddy</pattern>
+									<shadedPattern>dev.aspirezero.err.shaded.net.bytebuddy</shadedPattern>
+								</relocation>
+								<relocation>
+									<pattern>com.google.gson</pattern>
+									<shadedPattern>dev.aspirezero.err.shaded.com.google.gson</shadedPattern>
+								</relocation>
+								<relocation>
+									<pattern>com.google.errorprone.annotations</pattern>
+									<shadedPattern>dev.aspirezero.err.shaded.com.google.errorprone.annotations</shadedPattern>
+								</relocation>
+							</relocations>
+							<transformers>
+								<transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+									<resource>LICENSE</resource>
+									<file>${project.basedir}/LICENSE</file>
+								</transformer>
+								<transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+									<resource>NOTICE</resource>
+									<file>${project.basedir}/NOTICE</file>
+								</transformer>
+								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<manifestEntries>
+										<Premain-Class>dev.aspirezero.err.Agent</Premain-Class>
+										<Can-Retransform-Classes>true</Can-Retransform-Classes>
+									</manifestEntries>
+								</transformer>
+							</transformers>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

@@ -1,0 +1,18 @@
+Eclipse Resource Redirector
+
+This distribution includes third-party components in the shaded JAR. Their packages are relocated by the Maven Shade Plugin; relocation does not change their applicable license or attribution notices.
+
+Byte Buddy 1.18.17
+Copyright 2014 - Present Rafael Winterhalter
+
+Gson 2.15.0
+Licensed under the Apache License, Version 2.0
+
+Error Prone annotations 2.50.0
+Copyright 2015 The Error Prone Authors
+
+ASM bundled within Byte Buddy
+ASM: a very small and fast Java bytecode manipulation framework
+Copyright (c) 2000-2011 INRIA, France Telecom
+
+The Apache License, Version 2.0 text is provided separately in LICENSE. Byte Buddy and Error Prone annotations declare Apache License 2.0. Gson's Maven artifact declares Apache-2.0. Byte Buddy's artifact identifies its bundled ASM as available under a 3-clause BSD license; the corresponding license text is present in the shaded JAR at META-INF/licenses/ASM.
